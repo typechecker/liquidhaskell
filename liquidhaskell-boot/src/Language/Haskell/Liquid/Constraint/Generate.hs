@@ -391,9 +391,11 @@ consCB TerminationCheck γ (Rec xes)
        let xxes = mapMaybe (`lookup'` texprs) xs
        if null xxes
          then consCBSizedTys consBind γ xes
-         else check xxes <$> consCBWithExprs consBind γ xes
+         else check xxes $ consCBWithExprs consBind γ xes
     where
       xs = map fst xes
+      -- Checked before generating constraints, which needs all of the
+      -- expressions.
       check ys r | length ys == length xs = r
                  | otherwise              = panic (Just loc) msg
       msg        = "Termination expressions must be provided for all mutually recursive binders"
