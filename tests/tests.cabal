@@ -1851,6 +1851,7 @@ executable unit-pos-3
                     , ZipW1
                     , ZipW2
                     , ZipW
+                    , SynonymOfSynonymParam
                     --- IGNORED
                     -- , Variance
 
