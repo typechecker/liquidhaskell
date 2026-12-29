@@ -109,6 +109,31 @@ instance F.PPrint Variance where
 
 
 
+-- | The variance of each parameter of a type constructor.
+--
+-- The types of the fields of its data constructors, or its right hand side if
+-- it is a type synonym, are traversed top down by structural recursion,
+-- collecting each occurrence of a parameter with its position. The position
+-- starts positive and flips for the argument of a function.
+--
+-- At an application @C t1 .. tn@ of a type constructor, the position of each
+-- argument depends on the variance of the parameter of @C@ it is given to.
+-- The traversal keeps the position for a covariant parameter, flips it for a
+-- contravariant one, does both for a bivariant one and skips the argument of
+-- an invariant one.
+--
+-- The variance of @C@ comes from a recursive call of this function. So the
+-- calls make a depth-first search of the graph that has the type constructors
+-- for nodes, with an edge from @D@ to @C@ when @C@ occurs in a field of @D@.
+-- The search keeps no set of visited nodes. Two tests keep it out of the
+-- cycles of the graph instead.
+--
+-- * If @C@ is the constructor whose variance is being computed, its
+--   arguments are skipped.
+-- * If that constructor can be reached from @C@, as 'dataConsOfTyCon'
+--   reports, the two are on a cycle and every parameter of @C@ is taken to be
+--   bivariant.
+
 makeTyConVariance :: TyCon -> VarianceInfo
 makeTyConVariance tyCon = varSignToVariance <$> tvs
   where
