@@ -110,3 +110,29 @@ tags:
 	# hasktags -c src/
 	# hasktags -e src/
 
+##############################################################################
+# doctest
+##############################################################################
+
+DOCTEST_DIR=$(CURDIR)/dist-newstyle/doctest
+
+# With GHC 9.14 an import in a doctest example is ambiguous when the cabal
+# store holds more than one build of the package the module comes from. The
+# doctest target uses a store of its own, with one build of each package, to
+# avoid that. When the issue below is fixed, remove this workaround and have
+# the target run `cd liquidhaskell-boot && cabal doctest` and nothing else.
+# See https://github.com/haskell/cabal/issues/12155
+doctest:
+	mkdir -p $(DOCTEST_DIR)
+	$(CABAL) --config-file=$(DOCTEST_DIR)/config user-config init --force --augment="store-dir: $(DOCTEST_DIR)/store"
+	cd liquidhaskell-boot && CABAL_CONFIG=$(DOCTEST_DIR)/config $(CABAL) doctest
+
+# Removes the doctest store. Run this if the ambiguity comes back, which it
+# will once a second build of a package lands in that store.
+doctest-clean:
+	rm -rf $(DOCTEST_DIR)
+
+# The doctest version is pinned because doctest is built against one version
+# of GHC. Bump it when the GHC version is bumped.
+doctest-install:
+	$(CABAL) install doctest-0.25.0 --overwrite-policy=always --ignore-project --flag cabal-doctest
