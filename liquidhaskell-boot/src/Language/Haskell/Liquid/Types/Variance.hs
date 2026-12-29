@@ -39,9 +39,15 @@ import           Liquid.GHC.API        as Ghc hiding (Binary, text)
 -- the parameters.
 type VarianceInfo = [Variance]
 
-data Variance = Invariant | Bivariant | Contravariant | Covariant
-              deriving (Eq, Data, Show, Generic)
-              deriving Hashable via Generically Variance
+-- | How a type parameter occurs in the fields of a type. It occurs
+-- negatively as the argument of a function and positively anywhere else.
+data Variance
+  = Invariant -- ^ It does not occur.
+  | Bivariant -- ^ It occurs both positively and negatively.
+  | Contravariant -- ^ It only occurs negatively.
+  | Covariant -- ^ It only occurs positively.
+  deriving (Eq, Data, Show, Generic)
+  deriving Hashable via Generically Variance
 
 -- | A reflected variance, what it would be if a function arrow were flipped.
 --
