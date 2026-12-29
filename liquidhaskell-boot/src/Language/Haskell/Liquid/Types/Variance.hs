@@ -5,6 +5,15 @@
 {-# OPTIONS_GHC -Wno-incomplete-patterns #-} -- TODO(#1918): Only needed for GHC <9.0.1.
 {-# OPTIONS_GHC -Wno-orphans #-}
 
+-- | Haskell has no subtyping but we have it with refinements.
+--
+-- 1. @{v:Int | 0 < v}@
+-- 2. @{v:Int | 0 <= v}@
+--
+-- If a number is greater than zero, it is also greater than or equal to zero,
+-- so a type with refinement 1 is a subtype of a type with refinement 2. Both
+-- are @Int@ to Haskell. The refinements alone make one a subtype of the
+-- other.
 module Language.Haskell.Liquid.Types.Variance (
   Variance(..), VarianceInfo, makeTyConVariance, flipVariance
   ) where
