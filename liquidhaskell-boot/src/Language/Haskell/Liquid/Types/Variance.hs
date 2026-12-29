@@ -44,6 +44,12 @@ data Variance = Invariant | Bivariant | Contravariant | Covariant
               deriving Hashable via Generically Variance
 
 -- | A reflected variance, what it would be if a function arrow were flipped.
+--
+-- >>> flipVariance <$> [Invariant, Bivariant]
+-- [Invariant,Bivariant]
+--
+-- >>> flipVariance <$> [Covariant, Contravariant]
+-- [Contravariant,Covariant]
 flipVariance :: Variance -> Variance
 flipVariance Invariant     = Invariant
 flipVariance Bivariant     = Bivariant
