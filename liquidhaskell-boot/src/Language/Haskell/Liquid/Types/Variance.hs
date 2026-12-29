@@ -26,12 +26,15 @@ import qualified Language.Fixpoint.Types as F
 import qualified Language.Haskell.Liquid.GHC.Misc as GM
 import           Liquid.GHC.API        as Ghc hiding (Binary, text)
 
+-- | The variance of each parameter of a type constructor, in the order of
+-- the parameters.
 type VarianceInfo = [Variance]
 
 data Variance = Invariant | Bivariant | Contravariant | Covariant
               deriving (Eq, Data, Show, Generic)
               deriving Hashable via Generically Variance
 
+-- | A reflected variance, what it would be if a function arrow were flipped.
 flipVariance :: Variance -> Variance
 flipVariance Invariant     = Invariant
 flipVariance Bivariant     = Bivariant
