@@ -56,6 +56,27 @@ flipVariance Bivariant     = Bivariant
 flipVariance Contravariant = Covariant
 flipVariance Covariant     = Contravariant
 
+-- |
+--
+-- prop> \v -> Invariant <> v == v
+--
+-- prop> \v -> v <> Invariant == v
+--
+-- prop> \v -> Bivariant <> v == Bivariant
+--
+-- prop> \v -> v <> Bivariant == Bivariant
+--
+-- >>> Covariant <> Covariant
+-- Covariant
+--
+-- >>> Covariant <> Contravariant
+-- Contravariant
+--
+-- >>> Contravariant <> Covariant
+-- Contravariant
+--
+-- >>> Contravariant <> Contravariant
+-- Covariant
 instance Semigroup Variance where
   Bivariant     <> _         = Bivariant
   _             <> Bivariant = Bivariant
@@ -180,3 +201,10 @@ recursion stops there, as @F@ is the constructor it started from.
 
 See tests/pos/SynonymOfSynonymParam.hs.
 -}
+
+-- $setup
+-- >>> import Test.QuickCheck
+-- >>> :{
+-- instance Arbitrary Variance where
+--   arbitrary = elements [Invariant, Bivariant, Contravariant, Covariant]
+-- :}
