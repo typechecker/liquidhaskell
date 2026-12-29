@@ -183,6 +183,11 @@ makeTyConVariance tyCon = varSignToVariance <$> tvs
     mutuallyRecursive c c' = c `S.member` dataConsOfTyCon c'
 
 
+-- | The type constructors that can be reached from the given one in the
+-- graph that 'makeTyConVariance' searches. These are the ones that occur in
+-- the fields of its data constructors, in the fields of theirs, and so on.
+-- This is a depth-first search too, which stops at a constructor that is
+-- already on the path it came by.
 dataConsOfTyCon :: TyCon -> S.HashSet TyCon
 dataConsOfTyCon = dcs S.empty
   where
