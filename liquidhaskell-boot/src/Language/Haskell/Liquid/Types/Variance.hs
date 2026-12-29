@@ -32,7 +32,7 @@ import Data.Data     hiding (TyCon)
 import GHC.Generics
 import Data.Binary
 import Data.Hashable
-import Text.PrettyPrint.HughesPJ
+import Text.PrettyPrint.HughesPJ (text)
 
 import           Data.Maybe                (fromJust)
 import qualified Data.List               as L
