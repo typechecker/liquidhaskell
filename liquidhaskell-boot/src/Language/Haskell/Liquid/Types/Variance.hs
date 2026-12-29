@@ -211,11 +211,12 @@ dataConsOfTyCon = dcs S.empty
 
 {- Note [Synonyms in field types]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Think of the type constructors as the nodes of a graph, with an edge from @A@
-to @B@ when @B@ occurs in the type of a field of @A@. No such graph is built.
-'makeTyConVariance' follows its edges by recursion, depth first, and relies on
-'dataConsOfTyCon' to tell it which edges lead into a cycle. The graph has a
-cycle wherever types are recursive.
+Think of the type constructors as the nodes of a graph. For type constructors
+@A@ and @B@, there is an edge from @A@ to @B@ when @B@ occurs anywhere in the
+type of a field of @A@. This imagined graph is never built, but
+'makeTyConVariance' follows its edges all the same, by recursion, depth first.
+It relies on 'dataConsOfTyCon' to tell it which edges lead into a cycle, and
+does not follow those. The graph has a cycle wherever types are recursive.
 
 The two functions have to agree on what the edges are. Left to themselves
 they would not agree on the edges out of a type synonym.
