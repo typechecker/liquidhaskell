@@ -14,6 +14,14 @@
 -- so a type with refinement 1 is a subtype of a type with refinement 2. Both
 -- are @Int@ to Haskell. The refinements alone make one a subtype of the
 -- other.
+--
+-- Variance says how subtyping between two refined types carries over to
+-- types built from them.
+--
+-- * @[{v:Int | 0 < v}]@ is a subtype of @[{v:Int | 0 <= v}]@, as lists are
+--   covariant in their element type.
+-- * @{v:Int | 0 \<= v} -> Bool@ is a subtype of @{v:Int | 0 \< v} -> Bool@,
+--   as functions are contravariant in their argument.
 module Language.Haskell.Liquid.Types.Variance (
   Variance(..), VarianceInfo, makeTyConVariance, flipVariance
   ) where
